@@ -1,0 +1,10 @@
+query GetCountriesByContinent($code: ID!) {
+  continent(code: $code) {
+    name
+    countries {
+      code
+      name
+      emoji
+    }
+  }
+}

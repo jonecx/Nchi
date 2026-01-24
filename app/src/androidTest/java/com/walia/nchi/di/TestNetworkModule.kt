@@ -2,8 +2,6 @@ package com.walia.nchi.di
 
 import com.apollographql.apollo.ApolloClient
 import com.apollographql.apollo.api.ApolloResponse
-import com.apollographql.apollo.api.Operation
-import com.apollographql.apollo.api.Query
 import com.walia.nchi.graphql.GetContinentsQuery
 import dagger.Module
 import dagger.Provides
