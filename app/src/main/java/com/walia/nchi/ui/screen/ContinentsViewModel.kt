@@ -16,6 +16,7 @@ import javax.inject.Inject
 sealed interface ContinentsUiState {
     data object Loading : ContinentsUiState
     data class Success(val continents: List<GetContinentsQuery.Continent>) : ContinentsUiState
+    data object Empty : ContinentsUiState
     data object Error : ContinentsUiState
 }
 
@@ -36,9 +37,12 @@ class ContinentsViewModel @Inject constructor(
         viewModelScope.launch(ioDispatcher) {
             try {
                 val response = apolloClient.query(GetContinentsQuery()).execute()
-                _uiState.value = ContinentsUiState.Success(
-                    continents = response.data?.continents ?: emptyList(),
-                )
+                val continents = response.data?.continents ?: emptyList()
+                _uiState.value = if (continents.isEmpty()) {
+                    ContinentsUiState.Empty
+                } else {
+                    ContinentsUiState.Success(continents = continents)
+                }
             } catch (e: Exception) {
                 _uiState.value = ContinentsUiState.Error
             }

@@ -54,7 +54,13 @@ fun ContinentsScreen(
                 color = MaterialTheme.colorScheme.primary,
                 style = MaterialTheme.typography.bodyLarge,
             )
-            is ContinentsUiState.Success -> ContinentsGrid(state.continents)
+            is ContinentsUiState.Empty -> EmptyView(
+                message = stringResource(R.string.empty_continents),
+            )
+            is ContinentsUiState.Success -> ContinentsGrid(
+                continents = state.continents,
+                onContinentClick = onContinentClick,
+            )
         }
     }
 }

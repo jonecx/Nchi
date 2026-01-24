@@ -33,7 +33,10 @@ class ContinentsScreenTest {
 
         composeTestRule.setContent {
             NchiTheme {
-                ContinentsScreen(viewModel = mockViewModel)
+                ContinentsScreen(
+                    onContinentClick = {},
+                    viewModel = mockViewModel,
+                )
             }
         }
     }

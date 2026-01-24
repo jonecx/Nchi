@@ -2,4 +2,6 @@
     <string name="app_name">Nchi</string>
     <string name="unknown_error">Unknown error occurred</string>
     <string name="loading_description">Loading</string>
+    <string name="empty_countries">No countries found</string>
+    <string name="empty_continents">No continents found</string>
 </resources>
