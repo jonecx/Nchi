@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Nchi</string>
+    <string name="unknown_error">Unknown error occurred</string>
+    <string name="loading_description">Loading</string>
 </resources>
