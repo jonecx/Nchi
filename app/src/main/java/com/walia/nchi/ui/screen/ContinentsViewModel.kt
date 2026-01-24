@@ -40,7 +40,6 @@ class ContinentsViewModel @Inject constructor(
                     continents = response.data?.continents ?: emptyList(),
                 )
             } catch (e: Exception) {
-                android.util.Log.e("ContinentsViewModel", "Failed to load continents", e)
                 _uiState.value = ContinentsUiState.Error
             }
         }
